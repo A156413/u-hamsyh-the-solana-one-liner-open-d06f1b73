@@ -43,6 +43,10 @@ def main() -> None:
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(text)  # no trailing newline
     os.chmod(path, 0o644)
+    # Round-trip check: what landed on disk must be byte-identical to the
+    # entry (guards against encoding/newline translation on other platforms).
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        assert f.read() == text, "entry.txt round-trip mismatch"
 
 
 if __name__ == "__main__":
